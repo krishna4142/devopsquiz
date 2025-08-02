@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .insert{
+            border: 1px solid red;
+            display: flex;
+        }
+        .insert span{
+            position: relative;
+            border: 1px solid red;
+            height: 50px;
+            width: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="insert">
+        <span id="i_name"></span><span id="i_number"></span>
+    </div>
+    <div class="retrive">
+        <span id="r_name"></span><span id="r_number"></span>
+    </div>
+    <div class="but">
+        <button onclick="insert()">insert</button><button onclick="retrive()">retrive</button>
+    </div>
+    <script>
+        let i_name=document.getElementById('i_name')
+        let i_number=document.getElementById('i_number')
+        let r_name=document.getElementById('r_name')
+        let r_number=document.getElementById('r_number')
+        function insert(){
+            i_name.innerText="sai"
+            i_number.innerText="33333333"
+        }
+        function retrive(){
+            alert(i_name.innerText)
+            alert(i_number.innerText)
+        }
+    </script>
+</body>
+</html>

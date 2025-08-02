@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps With AWS</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+  <link rel="stylesheet" href="userstyle.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="container.css">
+  <link rel="stylesheet" href="container2.css">
+  <style>
+     
+  </style>
+</head>
+<body class="body bodycon">
+  <header id="pageHeader" class="header">
+    <div class="logo">
+      <img src="devops-symbol-and-icon-software-development-vector-32708548.jpg" alt="DevOps Icon">
+      DevOpsWithAWS
+    </div>
+    <div class="nav-buttons">
+      <!-- <button>Admin</button> -->
+       <div style="position: relative;">
+       <button id="adminButton">Admin</button>
+       <div class="dropdown" id="adminDropdown">
+       <a href="#" id="adminLogin">Login as Admin</a>
+       </div>
+      </div>
+
+      <div style="position: relative;">
+        <button id="userButton">User</button>
+        <div class="dropdown" id="userDropdown">
+          <a href="#" id="createUser">Create User Account</a>
+          <!-- <a href="#" id="loginUser">Login</a> -->
+          <a href="#" id="checkStatus">Check Status</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content" id="mainContent">
+    <h1 class="s">DevOpsWithAWS</h1>
+    <button id="startbut">Start</button>
+  </div>
+
+  <!-- Registration Form -->
+  <div class="form-section" id="userForm">
+    <h2>User Registration</h2>
+    <form id="registerForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="text" id="fathername" placeholder="Father Name" required>
+      <!-- <input type="file" id="userImage" accept="image/*" required placeholder="user image">USER IMAGE<br><br> -->
+      <input type="tel" id="num" placeholder="Mobile Number" required>
+      <input type="email" id="email" placeholder="Email ID" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <textarea rows="3" id="address" placeholder="Address" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- / Admin Login Form  -->
+  <div class="status-section" id="adminblock" style="display: none;">
+    
+    <h2>Admin Login</h2>
+    <form  >
+      <input type="text" id="a_name" placeholder="name" required>
+      <input type="password" id="a_passwd" placeholder=" Number" required>
+      <button type="submit" id="a_submit">Submit</button>
+    </form>
+  </div>
+
+  <table border="1" cellpadding="10" style="display: none;" id="t_admin">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Father</th>
+        <th>Mobile</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>HT No</th>
+        <th>Levels</th>
+      </tr>
+    </thead>
+    <tbody id="userTableBody">
+      <!-- Users will be inserted here dynamically -->
+    </tbody>
+  </table>
+
+  <!-- Check Status Form -->
+  <div class="status-section" id="statusForm">
+    
+    <h2>User Login</h2>
+    <form  >
+      <input type="text" id="viewusername" placeholder="name" required>
+      <input type="tel" id="viewnum" placeholder=" Number" required>
+      <button type="submit" id="viewuserprofile">Submit</button>
+    </form>
+  </div>
+
+  <!-- Start Form Section -->
+<div class="start-section" id="startForm" >
+  <h2>User Secure Login</h2>
+  <form id="startFormFields">
+    <input type="text" id="startUsername" placeholder="Enter Valid Username" required>
+    <input type="tel" id="startMobile" placeholder="Enter Valid Mobile Number" required>
+
+    <select id="startLevel" required>
+      <option value="" disabled selected>Select Level</option>
+      <option value="0">LEVEL1</option>
+      <option value="1">LEVEL2</option>
+      <option value="4">LEVEL5</option>
+    </select>
+
+    <input type="text" id="levelCode" placeholder="Enter Level Code" required>
+
+    <button type="submit" id="userstartquiz">Submit</button>
+  </form>
+</div>
+
+<!-- create questions -->
+<div class="quiz-wrapper" style="display: none;">
+    <marquee style="color: red;">Note: You must click 'Next' within 29 seconds after selecting an option.</marquee>
+
+    <!-- <div class="user-details-box">
+      <p><strong >Name:</strong> <span id="u_name"></span></p>
+      <p><strong  >Reg. No:</strong> <span id="u_number"></span></p>
+      <p><strong >Mobile:</strong> <span id="number"></span></p>
+    </div> -->
+
+    <!-- <button id="quiz-start-btn" class="quiz-btn">Start Quiz</button> -->
+     <button class="btn" onclick="startExam()" id="btnq" >Start Exam</button>
+    <div id="exam-container" class="hidden">
+      <div id="timer">Time Left: 05:00</div>
+      <div id="question-box"></div>
+      <button class="btn" onclick="nextQuestion()" >Next</button>
+    </div>
+
+    <div id="result" class="hidden">
+      <button class="quiz-btn">✅ Eligible for Next Round</button>'
+      <button class="quiz-btn" id="right" onclick="nextlevel()">✅ Must Be Click This Button</button>
+    </div>
+  </div>
+
+   
+
+<div class="certificate" ></div>
+
+
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <script src="firebase.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="store.js"></script>
+</body>
+</html>

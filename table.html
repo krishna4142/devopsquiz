@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attractive Table with Unique IDs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 60px 20px;
+      font-family: 'Urbanist', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+    }
+
+    .table-container {
+      max-width: 1000px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 40px rgba(129, 140, 248, 0.3);
+      overflow-x: auto;
+      animation: glowBorder 6s infinite ease-in-out alternate;
+    }
+
+    @keyframes glowBorder {
+      0% {
+        box-shadow: 0 0 15px rgba(129, 140, 248, 0.3);
+      }
+      100% {
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+
+    thead {
+      background: linear-gradient(to right, #6366f1, #8b5cf6);
+    }
+
+    th, td {
+      padding: 18px 24px;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    th {
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr {
+      transition: background 0.3s ease, transform 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: scale(1.01);
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .active {
+      background-color: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+    }
+
+    .inactive {
+      background-color: rgba(248, 113, 113, 0.15);
+      color: #ef4444;
+    }
+
+    .pending {
+      background-color: rgba(250, 204, 21, 0.15);
+      color: #eab308;
+    }
+
+    td.name {
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 768px) {
+      th, td {
+        padding: 14px 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="table-container">
+    <table id="fancyTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Position</th>
+          <th>Status</th>
+          <th>Joined</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- JS will insert rows here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Sample data
+    const employees = [
+      { name: "Ayesha Khan", role: "Creative Lead", status: "Active", joined: "2023-02-18" },
+      { name: "Dev Raj", role: "Tech Architect", status: "Pending", joined: "2023-05-30" },
+      { name: "Simran Das", role: "Marketing Head", status: "Active", joined: "2023-01-10" },
+      { name: "Vikram Rao", role: "Data Engineer", status: "Inactive", joined: "2022-10-22" }
+    ];
+
+    const generateUniqueID = () => "NX" + Date.now() + Math.floor(Math.random() * 1000);
+
+    const getBadgeClass = (status) => {
+      switch (status.toLowerCase()) {
+        case 'active': return 'active';
+        case 'pending': return 'pending';
+        case 'inactive': return 'inactive';
+        default: return '';
+      }
+    };
+
+    const tbody = document.getElementById('tableBody');
+
+    employees.forEach(emp => {
+      const row = document.createElement('tr');
+      const id = generateUniqueID();
+      row.innerHTML = `
+        <td>${id}</td>
+        <td class="name">${emp.name}</td>
+        <td>${emp.role}</td>
+        <td><span class="badge ${getBadgeClass(emp.status)}">${emp.status}</span></td>
+        <td>${emp.joined}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+
+</body>
+</html>

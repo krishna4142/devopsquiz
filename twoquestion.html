@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- HTML Buttons -->
+<button id="quiz1-btn">Start Quiz 1</button>
+<button id="quiz2-btn">Start Quiz 2</button>
+
+
+
+<script>
+
+    const questions1 = [
+        'which of the following best describe the relationship betweem Region and Availability zones?',
+        'what is an EC2 instance?',
+        'what dose HTTp stands for?',
+        'which protocal is used to remotely access a windows EC2 instance?',
+        'what is the purpose of a key pair in EC2?',
+        'which command is typically used to connect to a Linux EC2 instance',
+        'which port is used by ssh?',
+        'which port is used RDP to connect to windows instance?',
+        'what is a Securuty Group in AWS?',
+        'what does .pem stands for?',
+        'what does .ppk stands for?,',
+        'which type of key file is used by PuTTY to connect to an AWS EC2 instance?',
+        'which type of key file is used by OpenSSH(Linux/amcOS) to connect to an EC2?',
+        'which tool is commonly used to convert .pem to .ppk ?',
+        'when lanching anEC2 instance, AWS gives you which type of key file by default ?'
+]
+const options1 = [
+    ['one Region ha only one Availability zone','one Availability can belong to multiple region','one Region consists of multiple Avaliability zones','Regions and Avaliability zones are the same'],
+    ['An AWS billing service','A virtual servler in AWS cloud','A database engine','A DNS sever'],
+    ['HyperText Transfor Protocal','high Transfor Text Protocal','Hosting Transfor Text Protocal','HyperText Transiaction Process'],
+    ['Secure shell(ssh)','File Transfor Protocal(FTP)','Hypertext Transfor Protocal(HTTP)','Remote Desktop Protocal(RDP)'],
+    ['To Tranfor costs','To Manage DNS records','To store backup data','To securely connect EC2 instances via SSH'],
+    ['connect-ec2','rdp','ssh -i <key>.pem ec2-user@<ip-address>','aws-cli login'],
+    ['80','22','23','21'],
+    ['8080','3389','22','443'],
+    ['A group of IAM users0','A collection of key pairs','A billing group','Avirtual firewall for EC2'],
+    ['Personal Email Message','Public Encrypted Method','Private Enhanced Mail','Private Electronic Mail'],
+    ['PuTTY key Pair','Public key Formate','PuTTY Private key','Private key Protocal'],
+    ['PPK(PuTTY Private key) file','PEM(Privacy Enhanced Mail) file','SSH(Secure Shell) key file','CRT(Certificate) file'],
+    ['DER formate certificate file','JKS formate key store','TXT formate private key file','PEM formate private key file'],
+    ['PuTTYgen','FileZilla','WinSP','OpenSSl'],
+    ['SSH key(automatically generated','Password file (system-defined)','key pair (user-defined)','Access token (temporary)']
+]
+const correctAnswers1 = {
+    q1:'one Region consists of multiple Avaliability zones',
+    q2:'A virtual servler in AWS cloud',
+    q3:'HyperText Transfor Protocal',
+    q4:'Remote Desktop Protocal(RDP)',
+    q5:'To securely connect EC2 instances via SSH',
+    q6:'ssh -i <key>.pem ec2-user@<ip-address>',
+    q7:'22',
+    q8:'3389',
+    q9:'Avirtual firewall for EC2',
+    q10:'Private Enhanced Mail',
+    q11:'PuTTY Private key',
+    q12:'PPK(PuTTY Private key) file',
+    q13:'PEM formate private key file',
+    q14:'PuTTYgen',
+    q14:'key pair (user-defined)',
+}
+
+
+
+
+
+
+
+
+
+
+ 
+const questions = [
+      'Shreya is considering different types of cloud services for her startup. She learns about a type of cloud that is managed by a third-party provider and shared among multiple customers. What type of cloud is she looking into?',
+      'Which service model provides virtual machine and storage but leaves OS and apps to user?',
+      'Which of the following is NOT a cloud deployment model?',
+      'Which cloud provider is known for services like EC2, S3, and Lambda?',
+      'How many Availability Zones does each AWS region typically contain?',
+      'AWS recommends placing resources in multiple Availability Zones for what reason?',
+      'What is an AWS region?'
+    ];
+
+    const options = [
+      ['Public cloud', 'Community Cloud', 'Hybrid Cloud', 'Private Cloud'],
+      ['Database as a service(DBaaS)', 'Software as a service (SaaS)', 'Platform as a service (PaaS)', 'Infrastructure as a service (IaS)'],
+      ['Hybrid cloud', 'on-premises', 'Public cloud', 'Private cloud'],
+      ['Amazon Web Services (AWS)', 'IBM Cloud', 'Microsoft Azure', 'Google Cloud Platform (GCP)'],
+      ['3 to 4 Availability Zones per region', '1 to 3 Availability Zones per region', '5 to 10 Availability Zones per region', 'Typically 2 to 6 Availability Zones per region'],
+      ['To improve network latency', 'To reduce operational costs', 'To enhance fault tolerance and availability', 'To simplify resource management'],
+      ['A collection of services in a single data center', 'A virtual machine instance in the Cloud', 'A type of AWS services for data storage', 'An AWS region is a geographical area containing multiple Availability Zones']
+    ];
+
+    const correctAnswers = {
+      q1: 'Public cloud',
+      q2: 'Infrastructure as a service (IaS)',
+      q3: 'on-premises',
+      q4: 'Amazon Web Services (AWS)',
+      q5: 'Typically 2 to 6 Availability Zones per region',
+      q6: 'To enhance fault tolerance and availability',
+      q7: 'An AWS region is a geographical area containing multiple Availability Zones'
+    };
+
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let timer;
+
+    const questionContainer = document.getElementById('quiz-question-container');
+    const resultPopup = document.getElementById('quiz-result-popup');
+    const timerDisplay = document.getElementById('quiz-timer');
+    const nextBtn = document.getElementById('quiz-next-btn');
+    const quizSection = document.getElementById('quiz-section');
+    const startBtn = document.getElementById('quiz-start-btn');
+
+    document.getElementById('quiz-start-btn').onclick = () => {
+      alert('ggggggggg')
+      startBtn.style.display = "none";
+      quizSection.style.display = 'block';
+      showQuestion(currentQuestion);
+    };
+
+    function startTimer() {
+      let timeLeft = 30;
+      timerDisplay.innerText = `Time Left: ${timeLeft}s`;
+      timer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.innerText = `Time Left: ${timeLeft}s`;
+        if (timeLeft === 0) {
+          clearInterval(timer);
+          userAnswers.push(null);
+          showNextQuestion();
+        }
+      }, 1000);
+    }
+
+    function showQuestion(index) {
+      clearInterval(timer);
+      questionContainer.innerHTML = '';
+
+      const questionCard = document.createElement('div');
+      questionCard.className = 'question-box';
+
+      const questionText = document.createElement('div');
+      questionText.className = 'question-text';
+questionText.textContent = `${index + 1}) ${currentQuestions[index]}`;
+      questionCard.appendChild(questionText);
+
+      const optionList = document.createElement('div');
+      optionList.className = 'option-list';
+
+currentOptions[index].forEach(option => {
+        const optionItem = document.createElement('div');
+        optionItem.className = 'option-item';
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.className = 'option-radio';
+        radio.name = `q${index + 1}`;
+        radio.value = option;
+
+        const label = document.createElement('span');
+        label.textContent = option;
+
+        optionItem.appendChild(radio);
+        optionItem.appendChild(label);
+        optionList.appendChild(optionItem);
+      });
+
+      questionCard.appendChild(optionList);
+      questionContainer.appendChild(questionCard);
+      nextBtn.style.display = 'block';
+      startTimer();
+    }
+
+    nextBtn.onclick = () => {
+      const selected = document.querySelector(`input[name="q${currentQuestion + 1}"]:checked`);
+      clearInterval(timer);
+      userAnswers.push(selected ? selected.value : null);
+      showNextQuestion();
+    };
+
+    function showNextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < currentQuestions.length) {
+    showQuestion(currentQuestion);
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  questionContainer.innerHTML = '';
+  nextBtn.style.display = 'none';
+  timerDisplay.style.display = 'none';
+
+  let correct = 0;
+  Object.keys(currentCorrectAnswers).forEach((key, i) => {
+    if (userAnswers[i] === currentCorrectAnswers[key]) correct++;
+  });
+
+  let u_name = document.getElementById('u_name').innerText;
+  let u_number = document.getElementById('u_number').innerText;
+  document.getElementById('reg').innerText = u_name;
+  document.getElementById('score').innerText = `${correct} out of ${currentQuestions.length}`;
+
+  let rignt = document.getElementById('rignt');
+  let wrong = document.getElementById('wrong');
+  if (correct >= 1) {
+    wrong.style.display = "none";
+  } else {
+    rignt.style.display = "none";
+  }
+  resultPopup.style.display = 'block';
+}
+
+
+      // resultPopup.innerHTML = `
+      //   <div style="text-align:center">
+      //     <p><strong>Reg. No:</strong> 234567</p>
+      //     <p><strong>Score:</strong> ${correct} out of ${questions.length}</p>
+      //     <p>
+      //       ${correct >= 1
+      //         ? '<button class="quiz-btn">✅ <p class="animated-button" style="background-color: #28a745; color: white;" onclick="nextlevel()"> click to rlrgible next level</p></button>'
+      //         : '<button class="quiz-btn">❌  <p class="animated-button" style="background-color: #dc3545; color: white;">Not Eligible for Next level</p></button>'}
+      //     </p>
+      //   </div>`;
+    //   let u_name=document.getElementById('u_name').innerText
+    //   let u_number=document.getElementById('u_number').innerText
+    //   document.getElementById('reg').innerText=u_name
+    //   document.getElementById('score').innerText=`${correct} out of ${questions.length}`
+    //   let rignt=document.getElementById('rignt')
+    //   let wrong=document.getElementById('wrong')
+    //   if(correct>=1){
+    //     wrong.style.display="none"
+    //   }
+    //   else{
+    //     rignt.style.display="none"
+    //   }
+    //   resultPopup.style.display = 'block';
+    // }
+
+
+
+ 
+</script>
+</body>
+
+</html>

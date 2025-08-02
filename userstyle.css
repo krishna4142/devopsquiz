@@ -1,0 +1,148 @@
+body {
+      background: #f9f9f9;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .certificate {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 40px;
+      background: #fffdf5;
+      border: 10px solid gold;
+      border-radius: 20px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 70px;
+      color: rgba(0, 0, 0, 0.06);
+      font-weight: bold;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header {
+      text-align: center;
+      font-size: 36px;
+      font-family: 'Great Vibes', cursive;
+      color: #2f2f2f;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1.name-heading {
+      text-align: center;
+      font-size: 28px;
+      color: #003366;
+      font-weight: 700;
+      margin: 20px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .info {
+      font-size: 20px;
+      color: #2c3e50;
+      font-weight: 500;
+      margin-top: 40px;
+      margin-left: 60px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ribbon-badge {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      background: linear-gradient(135deg, #f39c12, #f1c40f);
+      color: white;
+      padding: 20px 25px;
+      font-size: 24px;
+      font-weight: bold;
+      clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+      transform: rotate(5deg);
+      z-index: 2;
+    }
+
+    .level-number {
+      font-size: 48px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .download-btn {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .download-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .copy-btn {
+      margin-left: 10px;
+      padding: 4px 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .certificate{
+      display: none;
+    }
+    .body.closealltabs .header , .body.closealltabs .status-section , .body.closealltabs .main-content, .body.closealltabs .form-section .body.closealltabs .status-section ,.body.closealltabs .start-section{
+      display: none;
+    }
+    .body.closealltabs .certificate{
+      display: block;
+    }
+
+    .dropdown {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: black;
+}
+
+.dropdown a:hover {
+  background-color: #ddd;
+}

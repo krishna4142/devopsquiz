@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="startLevel" required>
+      <option value="" disabled selected>Select Level</option>
+      <option value="1">LEVEL1</option>
+      <option value="2">LEVEL2</option>
+      <option value="3">LEVEL3</option>
+    </select>
+    <button onclick="s()">submit</button>
+    <script>
+        let startLevel=document.getElementById('startLevel')
+        function s(){
+            alert(startLevel.value)
+        }
+    </script>
+</body>
+</html>

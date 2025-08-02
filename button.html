@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @keyframes scaleFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animated-button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  animation: scaleFadeIn 0.4s ease-in-out;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 transparent;
+}
+
+.animated-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+    </style>
+</head>
+<body>
+    <button id="checkConditionBtn">Check Number</button>
+<div id="quiz-btn"></div>
+<script>
+  document.getElementById("checkConditionBtn").addEventListener("click", function () {
+    const number = prompt("Enter a number between 0 and 6:");
+    const num = parseInt(number);
+    const resultDiv = document.getElementById("quiz-btn");
+
+    if (!isNaN(num)) {
+      if (num >= 0 && num < 6 && num !== 5) {
+        // Optional success sound
+        const audio = new Audio("https://assets.mixkit.co/sfx/download/mixkit-achievement-bell-600.wav");
+        audio.play();
+
+        resultDiv.innerHTML = `
+          <button class="animated-button" style="background-color: #28a745; color: white;">
+            ✅ Valid Number (${num})
+          </button>
+        `;
+      } else {
+        resultDiv.innerHTML = `
+          <button class="animated-button" style="background-color: #dc3545; color: white;">
+            ❌ Invalid Number (${num})
+          </button>
+        `;
+      }
+    } else {
+      resultDiv.innerHTML = `
+        <p style="color: darkorange; animation: scaleFadeIn 0.3s ease-in;">
+          ⚠️ Please enter a valid number.
+        </p>`;
+    }
+  });
+</script>
+
+</body>
+</html>

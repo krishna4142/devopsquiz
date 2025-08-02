@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="userstyle.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="container.css">
+</head>
+<body>
+    <!-- HTML Buttons -->
+<button id="quiz1-btn">Start Quiz 1</button>
+<button id="quiz2-btn">Start Quiz 2</button>
+
+<div class="quiz-wrapper" style="display: none;">
+    <marquee style="color: red;">Note: You must click 'Next' within 29 seconds after selecting an option.</marquee>
+
+    <div class="user-details-box">
+      <p><strong >Name:</strong> <span id="u_name"></span></p>
+      <p><strong  >Reg. No:</strong> <span id="u_number"></span></p>
+      <p><strong >Mobile:</strong> <span id="number"></span></p>
+    </div>
+
+<!-- <button id="quiz1-btn">Start Quiz 1</button>
+<button id="quiz2-btn">Start Quiz 2</button> -->
+
+    <div id="quiz-section">
+      <div id="quiz-timer">Time Left: 30s</div>
+      <div id="quiz-question-container"></div>
+      <button id="quiz-next-btn" class="quiz-btn" >Next</button>
+    </div>
+  </div>.
+  <div id="quiz-result-popup">
+     <div style="text-align:center">
+          <p><strong>Reg. No:</strong><span id="reg"></span></p>
+          <p><strong>Score:</strong> <span id="score"></span></p>
+          <p>
+            
+              <button id="rignt" class="quiz-btn">✅ <p class="animated-button" style="background-color: #28a745; color: white;"> click to rlrgible next level</p></button>
+              <button id="wrong" class="quiz-btn">❌  <p class="animated-button" style="background-color: #dc3545; color: white;">Not Eligible for Next level</p></button>
+          </p>
+        </div>
+  </div>
+
+ <script>
+  const questions1 = [
+    'Which of the following best describe the relationship between Region and Availability Zones?',
+    'What is an EC2 instance?',
+    'What does HTTP stand for?',
+    'Which protocol is used to remotely access a Windows EC2 instance?',
+    'What is the purpose of a key pair in EC2?',
+    'Which command is typically used to connect to a Linux EC2 instance?',
+    'Which port is used by SSH?',
+    'Which port is used by RDP to connect to Windows instance?',
+    'What is a Security Group in AWS?',
+    'What does .pem stand for?',
+    'What does .ppk stand for?',
+    'Which type of key file is used by PuTTY to connect to an AWS EC2 instance?',
+    'Which type of key file is used by OpenSSH (Linux/macOS) to connect to an EC2?',
+    'Which tool is commonly used to convert .pem to .ppk?',
+    'When launching an EC2 instance, AWS gives you which type of key file by default?'
+  ];
+
+  const options1 = [
+    ['One Region has only one Availability Zone', 'One Availability Zone can belong to multiple Regions', 'One Region consists of multiple Availability Zones', 'Regions and Availability Zones are the same'],
+    ['An AWS billing service', 'A virtual server in AWS cloud', 'A database engine', 'A DNS server'],
+    ['HyperText Transfer Protocol', 'High Transfer Text Protocol', 'Hosting Transfer Text Protocol', 'HyperText Transaction Process'],
+    ['Secure Shell (SSH)', 'File Transfer Protocol (FTP)', 'HyperText Transfer Protocol (HTTP)', 'Remote Desktop Protocol (RDP)'],
+    ['To transfer costs', 'To manage DNS records', 'To store backup data', 'To securely connect EC2 instances via SSH'],
+    ['connect-ec2', 'rdp', 'ssh -i <key>.pem ec2-user@<ip-address>', 'aws-cli login'],
+    ['80', '22', '23', '21'],
+    ['8080', '3389', '22', '443'],
+    ['A group of IAM users', 'A collection of key pairs', 'A billing group', 'A virtual firewall for EC2'],
+    ['Personal Email Message', 'Public Encrypted Method', 'Private Enhanced Mail', 'Private Electronic Mail'],
+    ['PuTTY key Pair', 'Public Key Format', 'PuTTY Private Key', 'Private Key Protocol'],
+    ['PPK (PuTTY Private Key) file', 'PEM (Privacy Enhanced Mail) file', 'SSH (Secure Shell) key file', 'CRT (Certificate) file'],
+    ['DER format certificate file', 'JKS format key store', 'TXT format private key file', 'PEM format private key file'],
+    ['PuTTYgen', 'FileZilla', 'WinSCP', 'OpenSSL'],
+    ['SSH key (automatically generated)', 'Password file (system-defined)', 'Key pair (user-defined)', 'Access token (temporary)']
+  ];
+
+  const correctAnswers1 = [
+    'One Region consists of multiple Availability Zones',
+    'A virtual server in AWS cloud',
+    'HyperText Transfer Protocol',
+    'Remote Desktop Protocol (RDP)',
+    'To securely connect EC2 instances via SSH',
+    'ssh -i <key>.pem ec2-user@<ip-address>',
+    '22',
+    '3389',
+    'A virtual firewall for EC2',
+    'Private Enhanced Mail',
+    'PuTTY Private Key',
+    'PPK (PuTTY Private Key) file',
+    'PEM format private key file',
+    'PuTTYgen',
+    'Key pair (user-defined)'
+  ];
+
+  const questions2 = [
+    'Shreya is considering different types of cloud services for her startup. What type of cloud is managed by a third-party and shared among customers?',
+    'Which service model provides virtual machine and storage but leaves OS and apps to user?',
+    'Which of the following is NOT a cloud deployment model?',
+    'Which cloud provider is known for services like EC2, S3, and Lambda?',
+    'How many Availability Zones does each AWS region typically contain?',
+    'AWS recommends placing resources in multiple AZs for what reason?',
+    'What is an AWS region?'
+  ];
+
+  const options2 = [
+    ['Public cloud', 'Community Cloud', 'Hybrid Cloud', 'Private Cloud'],
+    ['Database as a Service (DBaaS)', 'Software as a Service (SaaS)', 'Platform as a Service (PaaS)', 'Infrastructure as a Service (IaaS)'],
+    ['Hybrid cloud', 'On-premises', 'Public cloud', 'Private cloud'],
+    ['Amazon Web Services (AWS)', 'IBM Cloud', 'Microsoft Azure', 'Google Cloud Platform (GCP)'],
+    ['3 to 4 AZs per region', '1 to 3 AZs per region', '5 to 10 AZs per region', 'Typically 2 to 6 AZs per region'],
+    ['To improve network latency', 'To reduce operational costs', 'To enhance fault tolerance and availability', 'To simplify resource management'],
+    ['A collection of services in a single data center', 'A virtual machine instance in the cloud', 'A type of AWS service for data storage', 'An AWS region is a geographical area containing multiple Availability Zones']
+  ];
+
+  const correctAnswers2 = [
+    'Public cloud',
+    'Infrastructure as a Service (IaaS)',
+    'On-premises',
+    'Amazon Web Services (AWS)',
+    'Typically 2 to 6 AZs per region',
+    'To enhance fault tolerance and availability',
+    'An AWS region is a geographical area containing multiple Availability Zones'
+  ];
+
+  // Global State
+  let currentQuiz = null;
+  let currentQuestion = 0;
+  let userAnswers = [];
+  let timer;
+
+  // Elements
+  const questionContainer = document.getElementById('quiz-question-container');
+  const resultPopup = document.getElementById('quiz-result-popup');
+  const nextBtn = document.getElementById('quiz-next-btn');
+  const quizSection = document.getElementById('quiz-section');
+  const timerDisplay = document.getElementById('quiz-timer');
+  const wrapper = document.querySelector('.quiz-wrapper');
+
+  // Button bindings
+  document.getElementById('quiz1-btn').onclick = () => startQuiz('quiz1');
+  document.getElementById('quiz2-btn').onclick = () => startQuiz('quiz2');
+
+  function startQuiz(type) {
+  currentQuiz = type === 'quiz1' ? { questions: questions1, options: options1, answers: correctAnswers1 }
+                                 : { questions: questions2, options: options2, answers: correctAnswers2 };
+
+  currentQuestion = 0;
+  userAnswers = [];
+
+  // 👇 Hide start buttons
+  document.getElementById('quiz1-btn').style.display = 'none';
+  document.getElementById('quiz2-btn').style.display = 'none';
+
+  wrapper.style.display = 'block';
+  quizSection.style.display = 'block';
+  showQuestion(currentQuestion);
+}
+
+
+  function startTimer() {
+    let timeLeft = 30;
+    timerDisplay.innerText = `Time Left: ${timeLeft}s`;
+    timer = setInterval(() => {
+      timeLeft--;
+      timerDisplay.innerText = `Time Left: ${timeLeft}s`;
+      if (timeLeft === 0) {
+        clearInterval(timer);
+        userAnswers.push(null);
+        showNextQuestion();
+      }
+    }, 1000);
+  }
+
+  function showQuestion(index) {
+    clearInterval(timer);
+    questionContainer.innerHTML = '';
+
+    const q = currentQuiz.questions[index];
+    const opts = currentQuiz.options[index];
+
+    const questionDiv = document.createElement('div');
+    questionDiv.className = 'question-box';
+
+    const questionText = document.createElement('h3');
+    questionText.textContent = `${index + 1}) ${q}`;
+    questionDiv.appendChild(questionText);
+
+    const optionList = document.createElement('div');
+    optionList.className = 'option-list';
+
+    opts.forEach(option => {
+      const opt = document.createElement('div');
+      opt.className = 'option-item';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = `q${index}`;
+      radio.value = option;
+      const label = document.createElement('label');
+      label.textContent = option;
+      opt.appendChild(radio);
+      opt.appendChild(label);
+      optionList.appendChild(opt);
+    });
+
+    questionDiv.appendChild(optionList);
+    questionContainer.appendChild(questionDiv);
+    nextBtn.style.display = 'block';
+    startTimer();
+  }
+
+  nextBtn.onclick = () => {
+    const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+    clearInterval(timer);
+    userAnswers.push(selected ? selected.value : null);
+    showNextQuestion();
+  };
+
+  function showNextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < currentQuiz.questions.length) {
+      showQuestion(currentQuestion);
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function finishQuiz() {
+    questionContainer.innerHTML = '';
+    nextBtn.style.display = 'none';
+    timerDisplay.style.display = 'none';
+
+    let correct = 0;
+    currentQuiz.answers.forEach((ans, i) => {
+      if (userAnswers[i] === ans) correct++;
+    });
+
+let u_name=document.getElementById('u_name').innerText
+      let u_number=document.getElementById('u_number').innerText
+      document.getElementById('reg').innerText=u_name
+      document.getElementById('score').innerText=`${correct} out of ${currentQuiz.questions.length}`
+      let rignt=document.getElementById('rignt')
+      let wrong=document.getElementById('wrong')
+      if(correct>=1){
+        wrong.style.display="none"
+      }
+      else{
+        rignt.style.display="none"
+      }
+      resultPopup.style.display = 'block';  }
+ 
+ 
+</script>
+</body>
+
+</html>
